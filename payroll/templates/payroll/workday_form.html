@@ -1,0 +1,7 @@
+{% include 'payroll/navbar.html' %}
+<h1>Add Work Day</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'employee_list' %}">Back to Employees</a>

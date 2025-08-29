@@ -1,0 +1,7 @@
+{% include 'payroll/navbar.html' %}
+<h1>Change Payrate for {{ employee.name }}</h1>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Change Payrate</button>
+</form>
+<a href="{% url 'employee_detail' employee.pk %}">Back to Employee</a>

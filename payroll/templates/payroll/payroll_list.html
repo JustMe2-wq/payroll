@@ -1,0 +1,22 @@
+{% include 'payroll/navbar.html' %}
+<h1>Payroll</h1>
+<p>Period: {{ period_start }} to {{ period_end }} (Saturday to Friday)</p>
+<a href="{% url 'employee_list' %}">Back to Employees</a> |
+<a href="{% url 'finalize_payroll' %}">Finalize Payroll for This Week</a> |
+<a href="{% url 'payroll_history' %}">View Payroll History</a>
+<table border="1">
+  <tr>
+    <th>Employee</th>
+    <th>Days Worked</th>
+    <th>Total Pay</th>
+  </tr>
+  {% for item in payroll %}
+    <tr>
+      <td>{{ item.employee.name }}</td>
+      <td>{{ item.days }}</td>
+      <td>${{ item.pay }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3">No payroll data.</td></tr>
+  {% endfor %}
+</table>

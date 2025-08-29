@@ -1,0 +1,23 @@
+{% include 'payroll/navbar.html' %}
+<h1>Payroll History</h1>
+<a href="{% url 'payroll_list' %}">Back to Current Payroll</a>
+<table border="1">
+  <tr>
+    <th>Employee</th>
+    <th>Period</th>
+    <th>Days Worked</th>
+    <th>Total Pay</th>
+    <th>Recorded At</th>
+  </tr>
+  {% for record in records %}
+    <tr>
+      <td>{{ record.employee.name }}</td>
+      <td>{{ record.period_start }} to {{ record.period_end }}</td>
+      <td>{{ record.total_days }}</td>
+      <td>${{ record.total_pay }}</td>
+      <td>{{ record.created_at }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No payroll records found.</td></tr>
+  {% endfor %}
+</table>

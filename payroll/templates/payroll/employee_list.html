@@ -1,0 +1,12 @@
+{% include 'payroll/navbar.html' %}
+<h1>Employees</h1>
+<a href="{% url 'employee_add' %}">Add Employee</a> | <a href="{% url 'workday_add' %}">Add Work Day</a> | <a href="{% url 'payroll_list' %}">Payroll</a> | <a href="{% url 'employee_archived_list' %}">View Archived Employees</a>
+<ul>
+  {% for emp in employees %}
+    <li>
+      <a href="{% url 'employee_detail' emp.pk %}">{{ emp.name }}</a>
+    </li>
+  {% empty %}
+    <li>No employees found.</li>
+  {% endfor %}
+</ul>

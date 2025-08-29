@@ -1,0 +1,20 @@
+{% include 'payroll/navbar.html' %}
+<h1>{{ employee.name }}</h1>
+<p>Payrate: ${{ employee.payrate }} <a href="{% url 'change_payrate' employee.pk %}">Change Payrate</a></p>
+<p>Status: {% if employee.is_archived %}Archived{% else %}Active{% endif %}</p>
+<p>
+  {% if not employee.is_archived %}
+    <a href="{% url 'employee_archive' employee.pk %}">Archive</a>
+  {% else %}
+    <a href="{% url 'employee_unarchive' employee.pk %}">Unarchive</a>
+  {% endif %}
+</p>
+<h2>Payrate Change History</h2>
+<ul>
+  {% for change in employee.pay_changes.all %}
+    <li>${{ change.old_payrate }} → ${{ change.new_payrate }} on {{ change.changed_at }}</li>
+  {% empty %}
+    <li>No payrate changes recorded.</li>
+  {% endfor %}
+</ul>
+<a href="{% url 'employee_list' %}">Back to Employees</a>
